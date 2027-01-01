@@ -115,23 +115,31 @@
     <!-- ===== AutoMix ===== -->
     <section class="automix-wrap" id="automix">
       <div class="container">
-        <article class="automix card--rounded" data-reveal="up">
-          <div class="automix__copy">
-            <h3 class="automix__title">极为先进的<br/>AutoMix。</h3>
-            <p class="automix__body">极度接近 Apple Music 体验的 AutoMix，使得本地用户也可以获得和在流媒体一样无缝的体验。</p>
-            <a class="btn btn--soft" href="#automix-demo">在右边看看效果 <span class="arrow">→</span></a>
-          </div>
-          <div class="automix__demo" id="automix-demo">
-            <div class="automix__grid" aria-hidden="true"></div>
-            <div class="automix__demo-head">AutoMix 演示</div>
-            <div class="wave" id="waveform"></div>
-            <button class="wave__play" id="wave-play" aria-label="播放演示">
+        <article class="card automix" data-reveal="up">
+          <button class="card__shot automix__shot" type="button" data-automix-open aria-label="播放 AutoMix 演示视频">
+            <video id="automix-preview" src="/media/automix-preview.mp4" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+            <span class="automix__play" aria-hidden="true">
               <svg viewBox="947 1729 29 33" fill="none"><path d="M950 1730L973 1743C975.667 1744.34 975.667 1746 973 1748L950 1761C948 1761.67 947 1760.67 947 1758V1733C947 1730.34 948 1729.34 950 1730Z" fill="#713249"/></svg>
-            </button>
-            <div class="automix__demo-foot">
-              <span>预留视频</span>
-              <span>16:9</span>
+            </span>
+          </button>
+          <div class="card__copy">
+            <h3 class="card__title">极为先进的<br/>AutoMix。</h3>
+            <p class="card__body">极度接近 Apple Music 体验的 AutoMix，使得本地用户也可以获得和在流媒体一样无缝的体验。</p>
+            <div class="chips">
+              <span class="chip">节拍匹配</span>
+              <span class="chip">进出点选择</span>
+              <span class="chip">节拍变速</span>
+              <span class="chip">过渡滤波</span>
+              <span class="chip">延迟与混响</span>
+              <span class="chip">智能交叉淡化</span>
             </div>
+            <button class="btn btn--soft automix__btn" type="button" data-automix-open>观看完整演示 <span class="arrow">→</span></button>
+          </div>
+          <div class="card__meta">
+            <span class="card__meta-label">六步无缝过渡</span>
+            <button class="card__more" type="button" data-automix-open aria-label="打开 AutoMix 演示视频">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
           </div>
         </article>
       </div>
@@ -140,14 +148,26 @@
     <!-- ===== Open source ===== -->
     <section class="opensource-wrap" id="opensource">
       <div class="container">
-        <article class="opensource card--rounded" data-reveal="up">
-          <div class="opensource__copy">
-            <h3 class="opensource__title">开源且自由</h3>
-            <p class="opensource__body">Project Carminium 使用 LGPL v3 开源，任何人都可以将自己许的愿成为现实放入 Carminium 中。自己动手试试看吧。</p>
-            <a class="btn btn--soft" href="https://github.com/" target="_blank" rel="noopener">在 GitHub 上参与 <span class="arrow">↗</span></a>
+        <article class="card opensource" data-reveal="up">
+          <figure class="card__shot opensource__shot">
+            <img src="/git-art.svg" alt="Project Carminium 开源协作的分支示意图" loading="lazy" />
+          </figure>
+          <div class="card__copy">
+            <h3 class="card__title">开源且自由</h3>
+            <p class="card__body">Project Carminium 使用 LGPL v3 开源，任何人都可以将自己许的愿成为现实放入 Carminium 中。自己动手试试看吧。</p>
+            <div class="chips">
+              <span class="chip">LGPL v3</span>
+              <span class="chip">GitHub</span>
+              <span class="chip">多语言界面</span>
+              <span class="chip">自由修改</span>
+            </div>
+            <a class="btn btn--soft opensource__btn" href="https://github.com/Seirai-Haraguchi/Project-Carminium" target="_blank" rel="noopener">在 GitHub 上参与 <span class="arrow">↗</span></a>
           </div>
-          <div class="opensource__art" aria-hidden="true">
-            <img src="/git-art.svg" alt="" />
+          <div class="card__meta">
+            <span class="card__meta-label">LGPL v3 · 自由开源</span>
+            <a class="card__more" href="https://github.com/Seirai-Haraguchi/Project-Carminium" target="_blank" rel="noopener" aria-label="在 GitHub 上参与 Project Carminium">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </a>
           </div>
         </article>
       </div>
@@ -205,6 +225,19 @@
       <p class="footer__legal">Apple Music 是美国苹果公司的商标。软件需至少配置一项音源才能使用。</p>
     </div>
   </footer>
+
+  <!-- ===== AutoMix 演示视频 dialog ===== -->
+  <dialog class="video-dialog" id="automix-dialog" aria-label="AutoMix 演示视频">
+    <div class="video-dialog__head">
+      <span class="video-dialog__title">AutoMix 演示</span>
+      <button class="video-dialog__close" id="automix-close" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="video-dialog__body">
+      <video id="automix-video" src="/media/automix-preview.mp4" controls playsinline preload="metadata"></video>
+    </div>
+  </dialog>
 
   <script type="module" src="/src/main.js"></script>
 </body>
