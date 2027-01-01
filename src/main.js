@@ -43,6 +43,20 @@ function initAutoMixDialog() {
   }
 }
 
+/**
+ * Hero 插画微动效：滚出视口时暂停 CSS 动画，回到视口继续
+ */
+function initHeroArt() {
+  const wrap = document.querySelector('.hero__art');
+  const art = wrap && wrap.querySelector('.hero-art');
+  if (!art || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    art.classList.toggle('is-paused', !entries[0].isIntersecting);
+  }, { threshold: 0 });
+  io.observe(wrap);
+}
+
 initAutoMixDialog();
+initHeroArt();
 heroIntro();       // 首屏入场：标题/副标题/按钮依次上浮，插画走低过冲 enter 弹簧
 revealOnScroll();  // 滚动进入视口：spatial 弹簧位移上浮 + 透明度收口

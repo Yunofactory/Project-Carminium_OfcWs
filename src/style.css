@@ -194,7 +194,126 @@ body {
   top: 17.9px;     /* 112.933 - 95 */
   width: 635.9px;
 }
-.hero__art img { width: 100%; height: auto; display: block; }
+.hero__art svg { width: 100%; height: auto; display: block; }
+
+/* ===== Hero 插画微动效（M3 Expressive：弹簧节奏、无阴影、只动 transform / opacity） ===== */
+.hero-art .ha__ring,
+.hero-art .ha__flower,
+.hero-art .ha__rosette,
+.hero-art .ha__logo,
+.hero-art .ha__sparkle,
+.hero-art .ha__play-tri,
+.hero-art .ha__mint-float,
+.hero-art .ha__bar,
+.hero-art .ha__dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* 轨道环：两道椭圆反向缓慢公转 */
+.hero-art .ha__ring--a { animation: ha-spin 64s linear infinite; }
+.hero-art .ha__ring--b { animation: ha-spin-rev 88s linear infinite; }
+
+/* 花形徽标：花瓣缓转，中央音符轻轻呼吸 */
+.hero-art .ha__flower {
+  transition: transform var(--motion-spatial-default);
+}
+.hero-art:hover .ha__flower { transform: scale(1.035); }
+.hero-art .ha__rosette { animation: ha-spin 52s linear infinite; }
+.hero-art .ha__logo {
+  animation: ha-logo-bob 3.4s var(--motion-spatial-default-ease, ease-in-out) infinite alternate;
+}
+
+/* 星芒闪烁 */
+.hero-art .ha__sparkle {
+  animation: ha-twinkle 2.4s var(--motion-spatial-fast-ease, ease-in-out) infinite alternate;
+}
+
+/* 左上「更多」胶囊：三点依次跳动 */
+.hero-art .ha__typing-float {
+  animation: ha-typing-float 4.4s var(--motion-spatial-slow-ease, ease-in-out) infinite alternate;
+}
+.hero-art .ha__typing-dot {
+  animation: ha-typing 1.5s ease-in-out infinite;
+}
+.hero-art .ha__typing-dot:nth-child(3) { animation-delay: .18s; }
+.hero-art .ha__typing-dot:nth-child(4) { animation-delay: .36s; }
+
+/* 播放花形按钮：整体漂浮 + 三角呼吸 */
+.hero-art .ha__play {
+  animation: ha-play-float 3.8s var(--motion-spatial-slow-ease, ease-in-out) infinite alternate;
+}
+.hero-art .ha__play-tri {
+  animation: ha-pulse 1.8s var(--motion-spatial-fast-ease, ease-in-out) infinite alternate;
+}
+
+/* 右下波形胶囊：轻微摇摆 + 五根波形柱律动 */
+.hero-art .ha__mint-float {
+  animation: ha-sway 5.2s var(--motion-spatial-slow-ease, ease-in-out) infinite alternate;
+}
+.hero-art .ha__bar {
+  animation: ha-eq var(--ha-eq-dur, 1.1s) ease-in-out var(--ha-eq-delay, 0s) infinite alternate;
+}
+.hero-art .ha__bar:nth-child(2) { --ha-eq-dur: 1.05s; --ha-eq-delay: -.20s; }
+.hero-art .ha__bar:nth-child(3) { --ha-eq-dur: 1.35s; --ha-eq-delay: -.55s; }
+.hero-art .ha__bar:nth-child(4) { --ha-eq-dur: .90s; --ha-eq-delay: -.10s; }
+.hero-art .ha__bar:nth-child(5) { --ha-eq-dur: 1.20s; --ha-eq-delay: -.75s; }
+.hero-art .ha__bar:nth-child(6) { --ha-eq-dur: 1.50s; --ha-eq-delay: -.40s; }
+
+/* 星点：错落漂浮、明暗呼吸 */
+.hero-art .ha__dot {
+  animation: ha-dot-float var(--ha-dot-dur, 3.2s) ease-in-out var(--ha-dot-delay, 0s) infinite alternate;
+}
+.hero-art .ha__dot:nth-child(1) { --ha-dot-dur: 3.0s; --ha-dot-delay: -.30s; }
+.hero-art .ha__dot:nth-child(2) { --ha-dot-dur: 3.8s; --ha-dot-delay: -1.10s; }
+.hero-art .ha__dot:nth-child(3) { --ha-dot-dur: 2.8s; --ha-dot-delay: -.70s; }
+.hero-art .ha__dot:nth-child(4) { --ha-dot-dur: 4.2s; --ha-dot-delay: -1.90s; }
+.hero-art .ha__dot:nth-child(5) { --ha-dot-dur: 3.4s; --ha-dot-delay: -2.40s; }
+.hero-art .ha__dot:nth-child(6) { --ha-dot-dur: 3.6s; --ha-dot-delay: -.50s; }
+.hero-art .ha__dot:nth-child(7) { --ha-dot-dur: 2.6s; --ha-dot-delay: -1.30s; }
+.hero-art .ha__dot:nth-child(8) { --ha-dot-dur: 4.0s; --ha-dot-delay: -2.90s; }
+
+/* 滚出视口时暂停，节省渲染 */
+.hero-art.is-paused * { animation-play-state: paused !important; }
+
+@keyframes ha-spin { to { transform: rotate(360deg); } }
+@keyframes ha-spin-rev { to { transform: rotate(-360deg); } }
+@keyframes ha-logo-bob {
+  from { transform: translateY(3px) rotate(-2deg) scale(.985); }
+  to   { transform: translateY(-7px) rotate(2deg) scale(1.035); }
+}
+@keyframes ha-twinkle {
+  from { transform: scale(.8) rotate(-7deg); }
+  to   { transform: scale(1.09) rotate(9deg); }
+}
+@keyframes ha-typing-float {
+  from { transform: translateY(2px); }
+  to   { transform: translateY(-4px); }
+}
+@keyframes ha-typing {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6.4px); }
+}
+@keyframes ha-play-float {
+  from { transform: translateY(3px); }
+  to   { transform: translateY(-6px); }
+}
+@keyframes ha-pulse {
+  from { transform: scale(.86); }
+  to   { transform: scale(1.16); }
+}
+@keyframes ha-sway {
+  from { transform: translateY(2px) rotate(-2.2deg); }
+  to   { transform: translateY(-5px) rotate(2.2deg); }
+}
+@keyframes ha-eq {
+  from { transform: scaleY(.42); }
+  to   { transform: scaleY(1.08); }
+}
+@keyframes ha-dot-float {
+  from { transform: translateY(3px) scale(.82); opacity: .6; }
+  to   { transform: translateY(-7px) scale(1.16); opacity: 1; }
+}
 
 /* ===== Section heads ===== */
 
@@ -621,5 +740,6 @@ body {
   .video-dialog__close:hover, .video-dialog__close:active { transform: none !important; }
   .dl-card:hover .dl-card__icon, .dl-card:hover .dl-card__arrow, .btn:hover .arrow { transform: none !important; }
   .automix__shot:hover .automix__play, .automix__shot:active .automix__play, .automix__shot:focus-visible .automix__play { transform: translate(-50%, -50%) !important; }
+  .hero-art:hover .ha__flower { transform: none !important; }
   .video-dialog[open] { animation: none; }
 }
