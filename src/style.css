@@ -225,80 +225,126 @@ body {
 .section-head__aside .sep { margin: 0 5px; opacity: .5; }
 .features__grid {
   display: grid;
-  grid-template-columns: 620px 620px;
-  gap: 24px;
+  grid-template-columns: 1fr;
+  gap: 28px;
 }
+
+/* 通栏大卡（参考 Yoin 案例：左图右文，截图为主角，右上是标注 + 圆形「＋」入口） */
 .card {
   position: relative;
-  height: 676px;
-  border-radius: var(--radius);
-  padding: 31px 32px 32px;
+  display: grid;
+  grid-template-columns: 1.04fr .96fr;
+  align-items: center;
+  gap: 60px;
+  min-height: 560px;
+  border-radius: 44px;
+  padding: 56px 64px;
   transition: transform var(--motion-spatial-default), background-color var(--motion-effects-fast);
 }
 .card:hover { transform: translateY(-4px); }
-.card--pink:hover { background-color: color-mix(in srgb, var(--ink) 4%, var(--card-pink)); }
-.card--mint:hover { background-color: color-mix(in srgb, var(--ink) 4%, var(--card-mint)); }
 .card--pink { background: var(--card-pink); }
 .card--mint { background: var(--card-mint); }
-.card__title {
-  font-family: var(--font-display);
-  font-size: 38px;
-  font-weight: 800;
-  color: var(--ink);
-  line-height: 46px;
-}
-.card__body {
-  margin-top: 19px;
-  font-size: 18px;
-  line-height: 30px;
-  color: var(--ink-body);
-}
+.card--pink:hover { background-color: color-mix(in srgb, var(--ink) 4%, var(--card-pink)); }
+.card--mint:hover { background-color: color-mix(in srgb, var(--ink) 4%, var(--card-mint)); }
+
 .card__shot {
-  position: absolute;
-  left: 32px;
-  top: 246px;           /* 1053 - 807 */
-  width: 556px;
-  height: 350px;
-  border-radius: 25px;
-  padding: 20.8px 24.5px;
-  overflow: hidden;
+  margin: 0;
+  border-radius: 32px;
+  padding: 20px;
+  transition: transform var(--motion-spatial-default);
 }
 .card--pink .card__shot { background: var(--shot-pink); }
 .card--mint .card__shot { background: var(--shot-mint); }
+.card:hover .card__shot { transform: translateY(-2px) scale(1.012); }
 .card__shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   display: block;
-  border-radius: 16.5px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 556 / 350;
+  object-fit: cover;
+  border-radius: 20px;
 }
+
+.card__copy { max-width: 480px; }
+.card__title {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -.01em;
+}
+.card--pink .card__title { color: var(--brand-deep); }
+.card__title { text-wrap: balance; }
+.card__title .nb { display: inline-block; }
+.card--mint .card__title { color: #2F5B50; }
+.card__body {
+  margin-top: 20px;
+  font-size: 19px;
+  line-height: 31px;
+  color: var(--ink-body);
+}
+
 .chips {
-  position: absolute;
-  left: 32px;
-  top: 614px;           /* 1421 - 807 */
+  margin-top: 28px;
   display: flex;
-  gap: 7px;
   flex-wrap: wrap;
+  gap: 10px;
 }
 .chip {
-  padding: 0;
-  height: 32px;
+  height: 40px;
+  padding: 0 18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 16px;
-  font-size: 12.5px;
+  border-radius: 20px;
+  font-size: 14.5px;
   font-weight: 600;
   background: var(--shot-pink);
   color: var(--brand-deep);
+  transition: transform var(--motion-spatial-fast), background-color var(--motion-effects-fast);
 }
-/* 各 chip 宽度逐一取自设计稿 */
-.card--pink .chip:nth-child(1) { width: 78px; }
-.card--pink .chip:nth-child(2) { width: 95px; }
-.card--pink .chip:nth-child(3) { width: 82px; }
 .card--mint .chip { background: var(--shot-mint); color: #2F5B50; }
-.card--mint .chip:nth-child(1) { width: 171px; }
-.card--mint .chip:nth-child(2) { width: 78px; }
+.chip:hover { transform: translateY(-2px); }
+.card--pink .chip:hover { background-color: color-mix(in srgb, var(--brand-deep) 10%, var(--shot-pink)); }
+.card--mint .chip:hover { background-color: color-mix(in srgb, #2F5B50 10%, var(--shot-mint)); }
+
+.card__meta {
+  position: absolute;
+  top: 40px;
+  right: 52px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.card__meta-label {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.card--pink .card__meta-label { color: var(--brand-deep); }
+.card--mint .card__meta-label { color: #2F5B50; }
+.card__more {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFF5F3;
+  transition: transform var(--motion-spatial-fast), background-color var(--motion-effects-fast);
+}
+.card--pink .card__more { background: var(--brand-deep); }
+.card--mint .card__more { background: #2F5B50; }
+.card__more svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.card__more:hover { transform: rotate(90deg) scale(1.06); }
+.card__more:active { transform: rotate(90deg) scale(0.94); transition: transform var(--motion-spatial-quick); }
 
 /* ===== AutoMix（y=1507..1986.375，高 479.375；bg #713249，rx37） ===== */
 .automix-wrap { padding-top: 24px; }
@@ -587,10 +633,8 @@ body {
   .hero__actions .btn--dark, .hero__actions .btn--soft { width: auto; }
   .hero__support { margin-top: 24px; }
   .hero__art { width: 100%; }
-  .features__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .card { height: auto; min-height: 640px; }
-  .card__shot { position: static; width: 100%; height: auto; aspect-ratio: 556 / 350; margin-top: 26px; }
-  .chips { position: static; margin-top: 20px; }
+  .card { padding: 44px 48px; gap: 40px; min-height: 520px; }
+  .card__meta { top: 30px; right: 40px; }
   .automix, .opensource { height: auto; display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: 32px; padding: 44px; }
   .automix__copy, .automix__demo, .opensource__copy, .opensource__art { position: static; width: auto; }
   .automix__demo { height: 380px; }
@@ -598,9 +642,11 @@ body {
   .download__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-  .hero__inner { grid-template-columns: 1fr; }
-  .features__grid { grid-template-columns: 1fr; }
-  .card { min-height: auto; }
+  .hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .card { grid-template-columns: 1fr; gap: 28px; min-height: 0; padding: 32px 28px 40px; }
+  .card__meta { position: static; order: -1; justify-self: end; }
+  .card__copy { max-width: 560px; }
+  .card:hover .card__shot { transform: none; }
   .automix, .opensource { grid-template-columns: 1fr; }
   .download__head { flex-direction: column; }
   .download__grid { grid-template-columns: 1fr; }
@@ -611,7 +657,11 @@ body {
 @media (max-width: 640px) {
   .navbar__links > a:not(.btn) { display: none; }
   .card, .automix, .opensource { padding: 24px; border-radius: 28px; }
+  .card__title { font-size: 32px; }
+  .card__body { font-size: 17px; line-height: 28px; }
+  .chip { height: 36px; padding: 0 14px; font-size: 13.5px; }
   .hero__title { font-size: 48px; }
+  .hero__actions { flex-wrap: wrap; }
   .section-title, .download__title { font-size: 34px; }
 }
 
@@ -630,6 +680,7 @@ body {
   html.js [data-reveal] { opacity: 1; }
   .wave__bar { animation: none !important; transform: none !important; }
   .btn:hover, .btn:active, .card:hover, .dl-card:hover, .dl-card:active { transform: none !important; }
+  .card:hover .card__shot, .chip:hover, .card__more:hover, .card__more:active { transform: none !important; }
   .dl-card:hover .dl-card__icon, .dl-card:hover .dl-card__arrow, .btn:hover .arrow { transform: none !important; }
   .wave__play:hover, .wave__play:active { transform: translate(-50%, -50%) !important; }
 }
