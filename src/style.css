@@ -273,6 +273,11 @@ body {
 .card--flip .card__copy { order: 1; }
 .card--flip .card__shot { order: 2; }
 
+/* 可交互界面预览卡：放大预览舞台，文案列收窄 */
+.card--showcase { grid-template-columns: 1.28fr .72fr; padding: 44px 48px; gap: 44px; }
+.card--showcase.card--flip { grid-template-columns: .72fr 1.28fr; }
+.card--showcase .card__copy { max-width: 400px; }
+
 .card__copy { max-width: 480px; }
 .card__title {
   font-family: var(--font-display);
@@ -575,9 +580,9 @@ body {
 }
 @media (max-width: 900px) {
   .hero__inner { grid-template-columns: minmax(0, 1fr); }
-  .card, .card--flip { grid-template-columns: 1fr; gap: 28px; min-height: 0; padding: 32px 28px 40px; }
+  .card, .card--flip, .card--showcase, .card--showcase.card--flip { grid-template-columns: 1fr; gap: 28px; min-height: 0; padding: 32px 28px 40px; }
   .card .card__shot { order: 1; }
-  .card .card__copy { order: 2; max-width: 560px; }
+  .card .card__copy, .card--showcase .card__copy { order: 2; max-width: 560px; }
   .card:hover .card__shot { transform: none; }
   .automix, .opensource { grid-template-columns: 1fr; }
   .download__head { flex-direction: column; }

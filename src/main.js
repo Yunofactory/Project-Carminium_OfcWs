@@ -1,5 +1,6 @@
 // ===== Project Carminium 官网交互脚本 =====
 import { heroIntro, revealOnScroll } from './motion.js';
+import { initPreviews } from './preview.js';
 
 /**
  * AutoMix 演示：卡片内的视频静音循环预览，点击任意入口在独立 dialog 中播放完整视频
@@ -44,5 +45,6 @@ function initAutoMixDialog() {
 }
 
 initAutoMixDialog();
+initPreviews();    // 发现页 / 正在播放页实时界面预览（逻辑画布 1280×779 等比缩放）
 heroIntro();       // 首屏入场：标题/副标题/按钮依次上浮，插画走低过冲 enter 弹簧
 revealOnScroll();  // 滚动进入视口：spatial 弹簧位移上浮 + 透明度收口
