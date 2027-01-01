@@ -250,12 +250,15 @@ body {
 .card__shot {
   margin: 0;
   width: 100%;
+  min-width: 0;
   display: block;
   border: none;
   padding: 0;
   background: none;
   font: inherit;
   color: inherit;
+  border-radius: 12px;      /* 圆角避让：裁掉截图窗口自带的角，交给卡片控制 */
+  overflow: hidden;
   transition: transform var(--motion-spatial-default);
 }
 .card:hover .card__shot { transform: translateY(-2px) scale(1.012); }
@@ -263,9 +266,9 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 556 / 350;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 /* 交错排版：翻转为 文案左 / 视觉右 */
@@ -273,12 +276,8 @@ body {
 .card--flip .card__copy { order: 1; }
 .card--flip .card__shot { order: 2; }
 
-/* 可交互界面预览卡：放大预览舞台，文案列收窄 */
-.card--showcase { grid-template-columns: 1.28fr .72fr; padding: 44px 48px; gap: 44px; }
-.card--showcase.card--flip { grid-template-columns: .72fr 1.28fr; }
-.card--showcase .card__copy { max-width: 400px; }
 
-.card__copy { max-width: 480px; }
+.card__copy { max-width: 480px; min-width: 0; }
 .card__title {
   font-family: var(--font-display);
   font-size: 46px;
@@ -580,9 +579,9 @@ body {
 }
 @media (max-width: 900px) {
   .hero__inner { grid-template-columns: minmax(0, 1fr); }
-  .card, .card--flip, .card--showcase, .card--showcase.card--flip { grid-template-columns: 1fr; gap: 28px; min-height: 0; padding: 32px 28px 40px; }
+  .card, .card--flip { grid-template-columns: 1fr; gap: 28px; min-height: 0; padding: 32px 28px 40px; }
   .card .card__shot { order: 1; }
-  .card .card__copy, .card--showcase .card__copy { order: 2; max-width: 560px; }
+  .card .card__copy { order: 2; max-width: 560px; }
   .card:hover .card__shot { transform: none; }
   .automix, .opensource { grid-template-columns: 1fr; }
   .download__head { flex-direction: column; }
