@@ -197,16 +197,6 @@ body {
 .hero__art img { width: 100%; height: auto; display: block; }
 
 /* ===== Section heads ===== */
-.eyebrow {
-  font-size: 12.5px;
-  line-height: 18px;
-  font-weight: 700;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  color: var(--brand);
-}
-.eyebrow--light { color: #FFBFD0; }
-.eyebrow--dark { color: var(--brand-deep); }
 
 /* ===== Features（标题 y=699..782；双卡 y=807..1483，高 676） ===== */
 .features { padding-top: 67px; }
@@ -250,16 +240,7 @@ body {
 .card--mint:hover { background-color: color-mix(in srgb, var(--ink) 4%, var(--card-mint)); }
 .card--pink { background: var(--card-pink); }
 .card--mint { background: var(--card-mint); }
-.card__eyebrow {
-  font-size: 12.5px;
-  line-height: 18px;
-  font-weight: 700;
-  letter-spacing: .09em;
-  color: var(--brand-deep);
-}
-.card--mint .card__eyebrow { color: #2F5B50; }
 .card__title {
-  margin-top: 24px;
   font-family: var(--font-display);
   font-size: 38px;
   font-weight: 800;
@@ -334,7 +315,6 @@ body {
   width: 440px;
 }
 .automix__title {
-  margin-top: 22px;
   font-family: var(--font-display);
   font-size: 45px;
   font-weight: 800;
@@ -465,9 +445,7 @@ body {
   top: 40px;            /* 2050.38 - 2010.38 */
   width: 560px;
 }
-.opensource .eyebrow { color: #6D4A77; }
 .opensource__title {
-  margin-top: 23px;
   font-family: var(--font-display);
   font-size: 46px;
   font-weight: 800;
