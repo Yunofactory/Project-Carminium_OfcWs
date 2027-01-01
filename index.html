@@ -272,6 +272,25 @@
     </div>
   </dialog>
 
+  <!-- ===== 彩蛋：隐藏曲目 Encore（点击 hero 播放花形，或键入 carminium / encore 触发） ===== -->
+  <aside class="encore" id="encore" role="region" aria-label="隐藏曲目" aria-live="polite" data-i18n-aria="encore.aria" hidden>
+    <span class="encore__vinyl" aria-hidden="true"><img src="/logo.svg" alt="" width="34" height="34" /></span>
+    <div class="encore__meta">
+      <p class="encore__eyebrow" data-i18n="encore.eyebrow">隐藏曲目 · 已解锁</p>
+      <p class="encore__title">Encore</p>
+      <p class="encore__artist" data-i18n="encore.artist">Project Carminium — 给找到彩蛋的你</p>
+      <div class="encore__progress" aria-hidden="true"><span id="encore-bar"></span></div>
+      <div class="encore__row" aria-hidden="true">
+        <span class="encore__time" id="encore-elapsed">0:00</span>
+        <span class="encore__eq"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="encore__time">1:43</span>
+      </div>
+    </div>
+    <button class="encore__close" id="encore-close" type="button" aria-label="关闭隐藏曲目" data-i18n-aria="encore.close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </aside>
+
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

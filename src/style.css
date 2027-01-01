@@ -657,6 +657,115 @@ body {
   background: #000;
 }
 
+/* ===== 彩蛋：隐藏曲目 Encore（点 hero 播放花形或键入 carminium / encore 触发） ===== */
+.hero-art .ha__play { cursor: pointer; }
+.encore {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  width: min(380px, calc(100vw - 24px));
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 32px;
+  align-items: start;
+  gap: 14px;
+  padding: 18px 16px 16px 18px;
+  border-radius: 30px;
+  background: #3E2531;
+  color: #FFE9EC;
+  animation: encore-in var(--motion-spatial-default);
+}
+.encore[hidden] { display: none; }
+@keyframes encore-in {
+  from { opacity: 0; transform: translateY(18px) scale(.94); }
+  to   { opacity: 1; transform: none; }
+}
+.encore__vinyl {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #FFD9E1;
+  display: grid;
+  place-items: center;
+  animation: encore-spin 6s linear infinite;
+  will-change: transform;
+}
+.encore__vinyl img { width: 34px; height: 34px; display: block; }
+@keyframes encore-spin { to { transform: rotate(360deg); } }
+.encore__meta { min-width: 0; padding-top: 1px; }
+.encore__eyebrow {
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: #FFB3C4;
+}
+.encore__title {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: #FFF5F3;
+}
+.encore__artist { margin-top: 3px; font-size: 12px; line-height: 1.45; color: #DDBBC6; }
+.encore__progress {
+  margin-top: 12px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 233, 236, .18);
+  overflow: hidden;
+}
+.encore__progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #FFB3C4;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.encore__row { margin-top: 8px; display: flex; align-items: center; gap: 10px; }
+.encore__time { font-size: 11px; font-variant-numeric: tabular-nums; color: #DDBBC6; min-width: 26px; }
+.encore__row .encore__time:last-child { text-align: right; }
+.encore__eq { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 13px; }
+.encore__eq i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: #AFE0CF;
+  transform-origin: center bottom;
+  animation: encore-eq .62s ease-in-out infinite alternate;
+}
+.encore__eq i:nth-child(2) { background: #FFD2B6; animation-duration: .5s; animation-delay: -.18s; }
+.encore__eq i:nth-child(3) { background: #E6CAFA; animation-duration: .74s; animation-delay: -.36s; }
+.encore__eq i:nth-child(4) { background: #F6B3C3; animation-duration: .56s; animation-delay: -.1s; }
+.encore__eq i:nth-child(5) { background: #AFE0CF; animation-duration: .68s; animation-delay: -.24s; }
+@keyframes encore-eq {
+  from { transform: scaleY(.28); }
+  to   { transform: scaleY(1); }
+}
+.encore__close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #5A3545;
+  color: #FFE9EC;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform var(--motion-spatial-fast), background-color var(--motion-effects-fast);
+}
+.encore__close:hover { background: #6E4357; transform: rotate(90deg); }
+.encore__close:active { transform: scale(.9); transition: transform var(--motion-spatial-quick); }
+.encore__close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+
+/* 经验值彩蛋：一次性彩纸粒子（定位由 JS 设定，动画走 WAAPI，无阴影） */
+.encore-bit { position: fixed; z-index: 70; display: block; pointer-events: none; transform: translate(-50%, -50%); }
+
 /* ===== Download（y=2380.38..2791.38，高 411；bg #F9E2E7） ===== */
 .download {
   margin-top: 64px;
@@ -803,6 +912,16 @@ body {
   .hero__title { font-size: 48px; }
   .hero__actions { flex-wrap: wrap; }
   .section-title, .download__title { font-size: 34px; }
+  .encore {
+    right: 12px;
+    bottom: 12px;
+    grid-template-columns: 48px minmax(0, 1fr) 30px;
+    gap: 12px;
+    padding: 16px 14px 14px 16px;
+    border-radius: 26px;
+  }
+  .encore__vinyl { width: 48px; height: 48px; }
+  .encore__vinyl img { width: 30px; height: 30px; }
 }
 
 /* ===== 减弱动效（对齐主程序 reduced_motion.css 约定：只保留 opacity 淡入） ===== */
@@ -826,4 +945,7 @@ body {
   .automix__shot:hover .automix__play, .automix__shot:active .automix__play, .automix__shot:focus-visible .automix__play { transform: translate(-50%, -50%) !important; }
   .hero-art:hover .ha__flower { transform: none !important; }
   .video-dialog[open] { animation: none; }
+  .encore { animation: none; }
+  .encore__vinyl, .encore__eq i { animation: none !important; }
+  .encore__close:hover, .encore__close:active { transform: none !important; }
 }

@@ -79,6 +79,11 @@ const DICT = {
 
     'footer.credits': '由 <strong>玄坂佐祐理</strong> 设计和主要开发，<strong>AstrZero</strong> 参与维护。<strong>YUNOFACTORY</strong> 进行设计。',
     'footer.legal': 'Apple Music 是美国苹果公司的商标。软件需至少配置一项音源才能使用。',
+
+    'encore.aria': '隐藏曲目',
+    'encore.eyebrow': '隐藏曲目 · 已解锁',
+    'encore.artist': 'Project Carminium — 给找到彩蛋的你',
+    'encore.close': '关闭隐藏曲目',
   },
 
   en: {
@@ -149,6 +154,11 @@ const DICT = {
 
     'footer.credits': 'Designed and led development by <strong>玄坂佐祐理</strong>; maintained with <strong>AstrZero</strong>. Design by <strong>YUNOFACTORY</strong>.',
     'footer.legal': 'Apple Music is a trademark of Apple Inc. At least one source must be configured to use the software.',
+
+    'encore.aria': 'Hidden track',
+    'encore.eyebrow': 'Hidden track · Unlocked',
+    'encore.artist': 'Project Carminium — for whoever found this',
+    'encore.close': 'Close hidden track',
   },
 
   ja: {
@@ -219,6 +229,11 @@ const DICT = {
 
     'footer.credits': '<strong>玄坂佐祐理</strong> が設計と主要開発、<strong>AstrZero</strong> がメンテナンス。<strong>YUNOFACTORY</strong> がデザイン。',
     'footer.legal': 'Apple Music は米国 Apple Inc. の商標です。ソフトウェアを使うには少なくとも 1 つのソースを設定する必要があります。',
+
+    'encore.aria': '隠しトラック',
+    'encore.eyebrow': '隠しトラック · 解放',
+    'encore.artist': 'Project Carminium — 見つけてくれたあなたへ',
+    'encore.close': '隠しトラックを閉じる',
   },
 };
 
