@@ -18,11 +18,23 @@
         <span class="brand__logo"><img src="/logo.svg" alt="" /></span>
         <span class="brand__name">Project Carminium</span>
       </a>
-      <nav class="navbar__links">
-        <a href="#features">功能</a>
-        <a href="#automix">AutoMix</a>
-        <a href="#opensource">开源</a>
-        <a class="btn btn--dark" href="#download">获取 <span class="arrow">↗</span></a>
+      <nav class="navbar__links" data-i18n-aria="nav.main" aria-label="主导航">
+        <a href="#features" data-i18n="nav.features">功能</a>
+        <a href="#automix" data-i18n="nav.automix">AutoMix</a>
+        <a href="#opensource" data-i18n="nav.opensource">开源</a>
+        <div class="lang" data-lang-root>
+          <button class="lang__btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="切换语言" data-i18n-aria="nav.lang" data-lang-toggle>
+            <svg class="lang__globe" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a7.96 7.96 0 0 1 0-4h3.38c-.1.66-.14 1.33-.14 2s.04 1.34.14 2H4.26Zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16Zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.02 8ZM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96ZM14.34 14H9.66c-.11-.66-.16-1.33-.16-2s.05-1.34.16-2h4.68c.11.66.16 1.33.16 2s-.05 1.34-.16 2Zm.26 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14c.1-.66.14-1.33.14-2s-.04-1.34-.14-2h3.38a7.96 7.96 0 0 1 0 4h-3.38Z"/></svg>
+            <span class="lang__label" data-lang-label>中文</span>
+            <svg class="lang__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 9.2 12 13.8l4.6-4.6 1.4 1.4-6 6-6-6 1.4-1.4Z"/></svg>
+          </button>
+          <div class="lang__menu" role="listbox" aria-label="选择语言" data-i18n-aria="lang.menu" hidden>
+            <button class="lang__item" type="button" role="option" data-lang="zh-CN" aria-selected="true">简体中文</button>
+            <button class="lang__item" type="button" role="option" data-lang="en" aria-selected="false">English</button>
+            <button class="lang__item" type="button" role="option" data-lang="ja" aria-selected="false">日本語</button>
+          </div>
+        </div>
+        <a class="btn btn--dark" href="#download"><span data-i18n="nav.get">获取</span> <span class="arrow">↗</span></a>
       </nav>
     </div>
   </header>
@@ -33,13 +45,13 @@
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__copy">
-          <h1 class="hero__title">别具<span class="accent">乐</span>格。</h1>
-          <p class="hero__sub">纯粹的本地和 Navidrome 音乐播放器，以 Material&nbsp;You&nbsp;Expressive 为灵感。</p>
+          <h1 class="hero__title" data-i18n-html="hero.title">别具<span class="accent">乐</span>格。</h1>
+          <p class="hero__sub" data-i18n-html="hero.sub">纯粹的本地和 Navidrome 音乐播放器，以 Material&nbsp;You&nbsp;Expressive 为灵感。</p>
           <div class="hero__actions">
-            <a class="btn btn--dark" href="#download">获取 Project Carminium <span class="arrow">↓</span></a>
-            <a class="btn btn--soft" href="#features">了解功能 <span class="arrow">↓</span></a>
+            <a class="btn btn--dark" href="#download"><span data-i18n="hero.cta.primary">获取 Project Carminium</span> <span class="arrow">↓</span></a>
+            <a class="btn btn--soft" href="#features"><span data-i18n="hero.cta.secondary">了解功能</span> <span class="arrow">↓</span></a>
           </div>
-          <p class="hero__support">支持&nbsp;&nbsp;<strong>Windows / macOS / Linux</strong></p>
+          <p class="hero__support" data-i18n-html="hero.support">支持&nbsp;&nbsp;<strong>Windows / macOS / Linux</strong></p>
         </div>
 
         <div class="hero__art" aria-hidden="true">
@@ -100,25 +112,25 @@
           <div>
             <h2 class="section-title">Your music, Your Way.</h2>
           </div>
-          <p class="section-head__aside">音源<span class="sep">/</span>设计<span class="sep">/</span>体验</p>
+          <p class="section-head__aside" data-i18n-html="section.aside">音源<span class="sep">/</span>设计<span class="sep">/</span>体验</p>
         </div>
 
         <div class="features__grid">
           <!-- Card 1 -->
           <article class="card card--pink" data-reveal="up">
             <figure class="card__shot">
-              <img src="/img/discover.png" width="1152" height="864" alt="Project Carminium 真实程序截图：发现页（今日精选、每日合集与底部播放栏）" loading="lazy" decoding="async" />
+              <img src="/img/discover.png" width="1152" height="864" alt="Project Carminium 真实程序截图：发现页（今日精选、每日合集与底部播放栏）" data-i18n-alt="c1.alt" loading="lazy" decoding="async" />
             </figure>
             <div class="card__copy">
-              <h3 class="card__title"><span class="nb">本地与自建流媒体</span><span class="nb">同在一位。</span></h3>
-              <p class="card__body">Project Carminium 支持无限个流媒体服务器（btw 只要你的设备支撑得住）和本地音源，同时特别支持 osu! 曲库的导入和播放。</p>
+              <h3 class="card__title" data-i18n-html="c1.title"><span class="nb">本地与自建流媒体</span><span class="nb">同在一位。</span></h3>
+              <p class="card__body" data-i18n="c1.body">Project Carminium 支持无限个流媒体服务器（btw 只要你的设备支撑得住）和本地音源，同时特别支持 osu! 曲库的导入和播放。</p>
               <div class="chips">
-                <span class="chip">本地音源</span>
-                <span class="chip">osu! 曲库</span>
-                <span class="chip">Navidrome</span>
-                <span class="chip">Subsonic</span>
-                <span class="chip">WebDAV</span>
-                <span class="chip">SMB</span>
+                <span class="chip" data-i18n="c1.chip1">本地音源</span>
+                <span class="chip" data-i18n="c1.chip2">osu! 曲库</span>
+                <span class="chip" data-i18n="c1.chip3">Navidrome</span>
+                <span class="chip" data-i18n="c1.chip4">Subsonic</span>
+                <span class="chip" data-i18n="c1.chip5">WebDAV</span>
+                <span class="chip" data-i18n="c1.chip6">SMB</span>
               </div>
             </div>
           </article>
@@ -126,18 +138,18 @@
           <!-- Card 2 -->
           <article class="card card--mint card--flip" data-reveal="up" data-reveal-delay="90">
             <figure class="card__shot">
-              <img src="/img/nowplaying.png" width="1152" height="864" alt="Project Carminium 真实程序截图：全窗口正在播放页（专辑画面、歌词与控制区）" loading="lazy" decoding="async" />
+              <img src="/img/nowplaying.png" width="1152" height="864" alt="Project Carminium 真实程序截图：全窗口正在播放页（专辑画面、歌词与控制区）" data-i18n-alt="c2.alt" loading="lazy" decoding="async" />
             </figure>
             <div class="card__copy">
-              <h3 class="card__title">独具一格的设计。</h3>
-              <p class="card__body">始于 Material You Expressive，但不止于。融合了其他音乐软件所存在的流体背景等，使其从其他软件过度来更加容易。</p>
+              <h3 class="card__title" data-i18n="c2.title">独具一格的设计。</h3>
+              <p class="card__body" data-i18n="c2.body">始于 Material You Expressive，但不止于。融合了其他音乐软件所存在的流体背景等，使其从其他软件过度来更加容易。</p>
               <div class="chips">
-                <span class="chip">Material You Expressive</span>
-                <span class="chip">流体背景</span>
-                <span class="chip">内容取色</span>
-                <span class="chip">模糊封面</span>
-                <span class="chip">自定义字体</span>
-                <span class="chip">桌面歌词</span>
+                <span class="chip" data-i18n="c2.chip1">Material You Expressive</span>
+                <span class="chip" data-i18n="c2.chip2">流体背景</span>
+                <span class="chip" data-i18n="c2.chip3">内容取色</span>
+                <span class="chip" data-i18n="c2.chip4">模糊封面</span>
+                <span class="chip" data-i18n="c2.chip5">自定义字体</span>
+                <span class="chip" data-i18n="c2.chip6">桌面歌词</span>
               </div>
             </div>
           </article>
@@ -149,24 +161,24 @@
     <section class="automix-wrap" id="automix">
       <div class="container">
         <article class="card automix" data-reveal="up">
-          <button class="card__shot automix__shot" type="button" data-automix-open aria-label="播放 AutoMix 演示视频">
+          <button class="card__shot automix__shot" type="button" data-automix-open aria-label="播放 AutoMix 演示视频" data-i18n-aria="automix.aria.play">
             <video id="automix-preview" src="/media/automix-preview.mp4" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
             <span class="automix__play" aria-hidden="true">
               <svg viewBox="947 1729 29 33" fill="none"><path d="M950 1730L973 1743C975.667 1744.34 975.667 1746 973 1748L950 1761C948 1761.67 947 1760.67 947 1758V1733C947 1730.34 948 1729.34 950 1730Z" fill="#713249"/></svg>
             </span>
           </button>
           <div class="card__copy">
-            <h3 class="card__title">极为先进的<br/>AutoMix。</h3>
-            <p class="card__body">极度接近 Apple Music 体验的 AutoMix，使得本地用户也可以获得和在流媒体一样无缝的体验。</p>
+            <h3 class="card__title" data-i18n-html="automix.title">极为先进的<br/>AutoMix。</h3>
+            <p class="card__body" data-i18n="automix.body">极度接近 Apple Music 体验的 AutoMix，使得本地用户也可以获得和在流媒体一样无缝的体验。</p>
             <div class="chips">
-              <span class="chip">节拍匹配</span>
-              <span class="chip">进出点选择</span>
-              <span class="chip">节拍变速</span>
-              <span class="chip">过渡滤波</span>
-              <span class="chip">延迟与混响</span>
-              <span class="chip">智能交叉淡化</span>
+              <span class="chip" data-i18n="automix.chip1">节拍匹配</span>
+              <span class="chip" data-i18n="automix.chip2">进出点选择</span>
+              <span class="chip" data-i18n="automix.chip3">节拍变速</span>
+              <span class="chip" data-i18n="automix.chip4">过渡滤波</span>
+              <span class="chip" data-i18n="automix.chip5">延迟与混响</span>
+              <span class="chip" data-i18n="automix.chip6">智能交叉淡化</span>
             </div>
-            <button class="btn btn--soft automix__btn" type="button" data-automix-open>观看完整演示 <span class="arrow">→</span></button>
+            <button class="btn btn--soft automix__btn" type="button" data-automix-open><span data-i18n="automix.btn">观看完整演示</span> <span class="arrow">→</span></button>
           </div>
         </article>
       </div>
@@ -177,18 +189,18 @@
       <div class="container">
         <article class="card opensource card--flip" data-reveal="up">
           <figure class="card__shot opensource__shot">
-            <img src="/git-art.svg" alt="Project Carminium 开源协作的分支示意图" loading="lazy" />
+            <img src="/git-art.svg" alt="Project Carminium 开源协作的分支示意图" data-i18n-alt="os.alt" loading="lazy" />
           </figure>
           <div class="card__copy">
-            <h3 class="card__title">开源且自由</h3>
-            <p class="card__body">Project Carminium 使用 LGPL v3 开源，任何人都可以将自己许的愿成为现实放入 Carminium 中。自己动手试试看吧。</p>
+            <h3 class="card__title" data-i18n="os.title">开源且自由</h3>
+            <p class="card__body" data-i18n="os.body">Project Carminium 使用 LGPL v3 开源，任何人都可以将自己许的愿成为现实放入 Carminium 中。自己动手试试看吧。</p>
             <div class="chips">
-              <span class="chip">LGPL v3</span>
-              <span class="chip">GitHub</span>
-              <span class="chip">多语言界面</span>
-              <span class="chip">自由修改</span>
+              <span class="chip" data-i18n="os.chip1">LGPL v3</span>
+              <span class="chip" data-i18n="os.chip2">GitHub</span>
+              <span class="chip" data-i18n="os.chip3">多语言界面</span>
+              <span class="chip" data-i18n="os.chip4">自由修改</span>
             </div>
-            <a class="btn btn--soft opensource__btn" href="https://github.com/Seirai-Haraguchi/Project-Carminium" target="_blank" rel="noopener">在 GitHub 上参与 <span class="arrow">↗</span></a>
+            <a class="btn btn--soft opensource__btn" href="https://github.com/Sayuri-Genzaka/Project-Carminium" target="_blank" rel="noopener"><span data-i18n="os.btn">在 GitHub 上参与</span> <span class="arrow">↗</span></a>
           </div>
         </article>
       </div>
@@ -199,32 +211,32 @@
       <div class="container">
         <div class="download__head" data-reveal="up">
           <div>
-            <h2 class="download__title">获取 Project Carminium</h2>
-            <p class="download__body">基于强大的 Electron 跨平台框架和 Zig 语言强大的跨平台兼容性，Project Carminium 得以在近乎任何平台上运行，在 GitHub 上获取吧！</p>
+            <h2 class="download__title" data-i18n="dl.title">获取 Project Carminium</h2>
+            <p class="download__body" data-i18n="dl.body">基于强大的 Electron 跨平台框架和 Zig 语言强大的跨平台兼容性，Project Carminium 得以在近乎任何平台上运行，在 GitHub 上获取吧！</p>
           </div>
-          <a class="btn btn--dark" href="https://github.com/" target="_blank" rel="noopener">在 GitHub 上获取 <span class="arrow">↗</span></a>
+          <a class="btn btn--dark" href="https://github.com/Sayuri-Genzaka/Project-Carminium/releases/latest" target="_blank" rel="noopener" data-release-latest><span data-i18n="dl.btn">在 GitHub 上获取</span> <span class="arrow">↗</span></a>
         </div>
-        <p class="download__label" data-reveal="up">版本信息</p>
+        <p class="download__label" data-reveal="up" data-i18n="dl.label">版本信息</p>
         <div class="download__grid">
-          <a class="dl-card" data-reveal="up" data-reveal-delay="0" href="https://github.com/" target="_blank" rel="noopener">
+          <a class="dl-card" data-reveal="up" data-reveal-delay="0" data-release-card="windows" href="https://github.com/Sayuri-Genzaka/Project-Carminium/releases/latest" target="_blank" rel="noopener">
             <span class="dl-card__icon dl-card__icon--win">
               <svg viewBox="0 0 24 24" fill="#4A474E"><path d="M3 5.5l7.5-1v7H3v-6Zm0 13v-6h7.5v7L3 18.5Zm8.5 1.2v-7.2H21v8.5l-9.5-1.3Zm0-15.4L21 3v8.5h-9.5v-7.2Z"/></svg>
             </span>
-            <span class="dl-card__meta"><strong>Windows</strong><small>1.3.400.0</small></span>
+            <span class="dl-card__meta"><strong>Windows</strong><small data-release-version>1.3.400.0</small></span>
             <span class="dl-card__arrow">↗</span>
           </a>
-          <a class="dl-card" data-reveal="up" data-reveal-delay="70" href="https://github.com/" target="_blank" rel="noopener">
+          <a class="dl-card" data-reveal="up" data-reveal-delay="70" data-release-card="macos" href="https://github.com/Sayuri-Genzaka/Project-Carminium/releases/latest" target="_blank" rel="noopener">
             <span class="dl-card__icon dl-card__icon--mac">
               <svg viewBox="0 0 24 24" fill="#4A474E"><path d="M16.7 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.2-.9C4.7 7 3 8.5 3 11.4c0 1.7.6 3.5 1.4 4.7.7 1 1.5 2.2 2.6 2.1 1-.1 1.4-.7 2.7-.7s1.6.7 2.7.7c1.1 0 1.8-1 2.5-2.1.8-1.2 1.1-2.4 1.1-2.4s-2.2-.9-2.3-3.1ZM14.6 5.7c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.6.6-1 1.7-.9 2.6 1 .1 2-.5 2.6-1.2Z"/></svg>
             </span>
-            <span class="dl-card__meta"><strong>macOS</strong><small>1.3.400.0</small></span>
+            <span class="dl-card__meta"><strong>macOS</strong><small data-release-version>1.3.400.0</small></span>
             <span class="dl-card__arrow">↗</span>
           </a>
-          <a class="dl-card" data-reveal="up" data-reveal-delay="140" href="https://github.com/" target="_blank" rel="noopener">
+          <a class="dl-card" data-reveal="up" data-reveal-delay="140" data-release-card="linux" href="https://github.com/Sayuri-Genzaka/Project-Carminium/releases/latest" target="_blank" rel="noopener">
             <span class="dl-card__icon dl-card__icon--linux">
               <svg viewBox="0 0 24 24" fill="#4A474E"><path d="M12 2c-2.4 0-3.6 1.8-3.6 4 0 1.2.1 2.3-.4 3.4-.9 2-2.5 3.6-2.5 6.1 0 .6.1 1.2.3 1.7-.4.3-.7.8-.5 1.3.1.4.6.6 1 .7.3.9 1.1 1.6 2.3 1.8.6.1 1 .5 1.4.8.5.4 1.1.6 2 .6s1.5-.2 2-.6c.4-.3.8-.7 1.4-.8 1.2-.2 2-.9 2.3-1.8.4-.1.9-.3 1-.7.2-.5-.1-1-.5-1.3.2-.5.3-1.1.3-1.7 0-2.5-1.6-4.1-2.5-6.1-.5-1.1-.4-2.2-.4-3.4 0-2.2-1.2-4-3.6-4Zm-1.2 3.4c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9Zm2.4 0c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9ZM12 8.2c.7 0 1.7.6 1.7 1 0 .3-.5.5-1.7.5s-1.7-.2-1.7-.5c0-.4 1-1 1.7-1Z"/></svg>
             </span>
-            <span class="dl-card__meta"><strong>Linux</strong><small>1.3.400.0</small></span>
+            <span class="dl-card__meta"><strong>Linux</strong><small data-release-version>1.3.400.0</small></span>
             <span class="dl-card__arrow">↗</span>
           </a>
         </div>
@@ -240,18 +252,18 @@
           <span class="brand__logo"><img src="/logo.svg" alt="" /></span>
           <span class="brand__name">Project Carminium</span>
         </a>
-        <p class="footer__credits">由 <strong>玄坂佐祐理</strong> 设计和主要开发，<strong>AstrZero</strong> 参与维护。<strong>YUNOFACTORY</strong> 进行设计。</p>
+        <p class="footer__credits" data-i18n-html="footer.credits">由 <strong>玄坂佐祐理</strong> 设计和主要开发，<strong>AstrZero</strong> 参与维护。<strong>YUNOFACTORY</strong> 进行设计。</p>
       </div>
       <hr class="footer__divider"/>
-      <p class="footer__legal">Apple Music 是美国苹果公司的商标。软件需至少配置一项音源才能使用。</p>
+      <p class="footer__legal" data-i18n="footer.legal">Apple Music 是美国苹果公司的商标。软件需至少配置一项音源才能使用。</p>
     </div>
   </footer>
 
   <!-- ===== AutoMix 演示视频 dialog ===== -->
-  <dialog class="video-dialog" id="automix-dialog" aria-label="AutoMix 演示视频">
+  <dialog class="video-dialog" id="automix-dialog" aria-label="AutoMix 演示视频" data-i18n-aria="automix.dialog.title">
     <div class="video-dialog__head">
-      <span class="video-dialog__title">AutoMix 演示</span>
-      <button class="video-dialog__close" id="automix-close" type="button" aria-label="关闭">
+      <span class="video-dialog__title" data-i18n="automix.dialog.title">AutoMix 演示</span>
+      <button class="video-dialog__close" id="automix-close" type="button" aria-label="关闭" data-i18n-aria="automix.close">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>

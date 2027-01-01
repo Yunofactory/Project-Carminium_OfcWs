@@ -1,5 +1,7 @@
 // ===== Project Carminium 官网交互脚本 =====
 import { heroIntro, revealOnScroll } from './motion.js';
+import { initI18n } from './i18n.js';
+import { initReleaseInfo } from './release.js';
 
 /**
  * AutoMix 演示：卡片内的视频静音循环预览，点击任意入口在独立 dialog 中播放完整视频
@@ -56,6 +58,8 @@ function initHeroArt() {
   io.observe(wrap);
 }
 
+initI18n();          // 语言切换（默认跟随浏览器语言，可手动切换并记住选择）
+initReleaseInfo();   // 真实 GitHub 版本识别：最新 Release 版本号 + 各平台对应 Release 链接
 initAutoMixDialog();
 initHeroArt();
 heroIntro();       // 首屏入场：标题/副标题/按钮依次上浮，插画走低过冲 enter 弹簧
